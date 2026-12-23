@@ -6,6 +6,8 @@ Thư viện prompt tạo ảnh sẵn dùng cho marketing, phù hợp với đơn
 
 Lấy API key: <https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.vi.get-key>
 
+Tài khoản mới: lần nạp đầu tiên 5 USD thành 10 USD credit, đến hết ngày 31/12/2026.
+
 ## Giá Trị
 
 - **Giảm rào cản kích hoạt**: người dùng bắt đầu từ mẫu đã có sẵn, không phải từ ô prompt trống.

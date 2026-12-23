@@ -6,6 +6,8 @@ Biblioteca de prompts de generación de imágenes lista para marketing, pensada 
 
 Obtener API key: <https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.es.get-key>
 
+Cuentas nuevas: en el primer pago, US$5 se convierten en US$10 de crédito, hasta el 31 de diciembre de 2026.
+
 ## Por Qué Existe
 
 - **Reduce la fricción de activación**: los usuarios empiezan con plantillas probadas, no con una caja de prompt vacía.

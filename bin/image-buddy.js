@@ -26,6 +26,16 @@ const englishTitles = {
   "image-edit-background": "Image Edit Background",
   "fashion-lookbook": "Fashion Lookbook"
 };
+const NANO_MODELS = new Map([
+  ["nano", "gemini-3-pro-image"],
+  ["pro", "gemini-3-pro-image"],
+  ["preview", "gemini-3-pro-image"],
+  ["flash", "gemini-3.1-flash-image"],
+  // Flatkey no longer serves these two names.
+  ["nano-banana-pro-preview", "gemini-3-pro-image"],
+  ["nano-banana-flash", "gemini-3.1-flash-image"]
+]);
+const NANO_ASPECT_RATIOS = ["1:1", "2:3", "3:2", "3:4", "4:3", "9:16", "16:9", "21:9"];
 
 main().catch((error) => {
   console.error(error instanceof Error ? error.message : String(error));
@@ -235,7 +245,7 @@ function imageGenerationRequest(options) {
 
 function normalizeImageBackend(model = "") {
   const value = String(model || "").trim().toLowerCase();
-  if (!value || value === "nano" || value.startsWith("nano-banana")) return "nano";
+  if (!value || value === "nano" || value.startsWith("nano-banana") || value.startsWith("gemini-")) return "nano";
   return "gpt";
 }
 
@@ -265,15 +275,15 @@ function gptImageRequest(options) {
 
 function nanoImageRequest(options) {
   const model = nanoModelId(options.nanoModel || options.model);
-  const imageGenerationConfig = {
+  const imageConfig = {
     aspectRatio: options.aspect || aspectFromSize(options.size) || "1:1"
   };
-  if (options.imageSize) imageGenerationConfig.imageSize = options.imageSize;
+  if (options.imageSize) imageConfig.imageSize = options.imageSize;
   const body = {
     contents: [{ parts: [{ text: options.prompt }] }],
     generationConfig: {
       responseModalities: ["TEXT", "IMAGE"],
-      imageGenerationConfig
+      imageConfig
     }
   };
   return {
@@ -289,10 +299,8 @@ function nanoImageRequest(options) {
 }
 
 function nanoModelId(value = "") {
-  const model = String(value || "").trim();
-  if (model === "flash") return "nano-banana-flash";
-  if (model === "pro" || model === "preview" || model === "nano") return "nano-banana-pro-preview";
-  return model || "nano-banana-pro-preview";
+  const model = String(value || "").trim() || "nano";
+  return NANO_MODELS.get(model) ?? model;
 }
 
 function aspectFromSize(size = "") {
@@ -301,12 +309,11 @@ function aspectFromSize(size = "") {
   const width = Number(match[1]);
   const height = Number(match[2]);
   if (!width || !height) return "";
-  const divisor = greatestCommonDivisor(width, height);
-  return `${width / divisor}:${height / divisor}`;
-}
-
-function greatestCommonDivisor(a, b) {
-  return b ? greatestCommonDivisor(b, a % b) : Math.abs(a);
+  const distance = (ratio) => {
+    const [ratioWidth, ratioHeight] = ratio.split(":").map(Number);
+    return Math.abs(Math.log((width * ratioHeight) / (height * ratioWidth)));
+  };
+  return NANO_ASPECT_RATIOS.reduce((best, ratio) => (distance(ratio) < distance(best) ? ratio : best));
 }
 
 async function onboard(args) {
@@ -511,9 +518,9 @@ Options:
   --var key=value       Replace template variable
   --api-key <key>       Defaults to saved key, FLATKEY_IMAGE_API_KEY, or FLATKEY_API_KEY
   --base-url <url>      Defaults to https://router.flatkey.ai
-  --model <model>       nano (default), gpt, gpt-image-2, or nano-banana model id
-  --nano-model <model>  flash, pro, preview, or full Nano Banana model id
-  --aspect <ratio>      Nano aspect ratio. Default: inferred from --size or 1:1
+  --model <model>       nano (default), gpt, gpt-image-2, or a Gemini image model id
+  --nano-model <model>  pro (default), flash, or a Gemini image model id
+  --aspect <ratio>      Nano aspect ratio. Default: closest to --size, or 1:1
   --image-size <size>   Nano image size option, for example 1K or 2K
   --size <size>         Example: 1536x1024
   --quality <quality>   Provider quality option

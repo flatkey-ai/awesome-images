@@ -7,7 +7,7 @@ const templateCount = document.querySelector("#templateCount");
 const toast = document.querySelector("#toast");
 const promptInput = document.querySelector("#promptInput");
 const apiKeyInput = document.querySelector("#apiKeyInput");
-const sizeInput = document.querySelector("#sizeInput");
+const aspectInput = document.querySelector("#aspectInput");
 const generateButton = document.querySelector("#generateButton");
 const saveKeyButton = document.querySelector("#saveKeyButton");
 const generationResult = document.querySelector("#generationResult");
@@ -104,14 +104,14 @@ generateButton.addEventListener("click", async () => {
   generateButton.disabled = true;
   generationResult.innerHTML = `<p>生成中...</p>`;
   try {
-    const response = await fetch(`https://router.flatkey.ai/v1beta/models/nano-banana-pro-preview:generateContent?key=${encodeURIComponent(apiKey)}`, {
+    const response = await fetch(`https://router.flatkey.ai/v1beta/models/gemini-3-pro-image:generateContent?key=${encodeURIComponent(apiKey)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
           responseModalities: ["TEXT", "IMAGE"],
-          imageGenerationConfig: { aspectRatio: aspectFromSize(sizeInput.value), imageSize: "1K" }
+          imageConfig: { aspectRatio: aspectInput.value, imageSize: "1K" }
         }
       })
     });
@@ -134,16 +134,3 @@ generateButton.addEventListener("click", async () => {
 });
 
 renderPrompts();
-
-function aspectFromSize(size) {
-  const match = String(size).match(/^(\d+)x(\d+)$/);
-  if (!match) return "1:1";
-  const width = Number(match[1]);
-  const height = Number(match[2]);
-  const divisor = gcd(width, height);
-  return `${width / divisor}:${height / divisor}`;
-}
-
-function gcd(a, b) {
-  return b ? gcd(b, a % b) : Math.abs(a);
-}
