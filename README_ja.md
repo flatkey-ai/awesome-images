@@ -6,6 +6,8 @@ AI API リセラー、成長施策ページ、ユーザーオンボーディン�
 
 API key を取得：<https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.ja.get-key>
 
+新規アカウント：初回のお支払い 5 ドルで 10 ドル分のクレジットが付きます（2026 年 12 月 31 日まで）。
+
 ## 価値
 
 - **利用開始の摩擦を下げる**：空のプロンプト欄から始めず、実用的なテンプレートから始められます。

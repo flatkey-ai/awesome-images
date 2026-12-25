@@ -34,14 +34,14 @@ console.log(`Generated ${demoPrompts.length} demo images in ${assetsDir}`);
 async function generateDemoImage(demo) {
   let lastPayload = {};
   for (let attempt = 1; attempt <= 3; attempt += 1) {
-    const response = await fetch(`${baseUrl}/v1beta/models/nano-banana-pro-preview:generateContent?key=${encodeURIComponent(apiKey)}`, {
+    const response = await fetch(`${baseUrl}/v1beta/models/gemini-3-pro-image:generateContent?key=${encodeURIComponent(apiKey)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts: [{ text: demo.prompt }] }],
         generationConfig: {
           responseModalities: ["TEXT", "IMAGE"],
-          imageGenerationConfig: { aspectRatio: "9:16", imageSize: "1K" }
+          imageConfig: { aspectRatio: "9:16", imageSize: "1K" }
         }
       })
     });

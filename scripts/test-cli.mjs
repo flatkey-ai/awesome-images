@@ -149,13 +149,40 @@ const nanoGenerate = await run([
   nanoOutDir,
   "--json"
 ]);
+const nanoRequest = async (...options) => {
+  const result = await run([
+    ...cli,
+    "generate",
+    "--prompt",
+    "a red kite",
+    "--api-key",
+    "flatkey-test",
+    "--base-url",
+    `http://127.0.0.1:${nanoPort}`,
+    "--out",
+    nanoOutDir,
+    "--json",
+    ...options
+  ]);
+  assert.equal(result.code, 0, result.stderr);
+  const { url, body } = nanoCalls.at(-1);
+  return { model: url.match(/^\/v1beta\/models\/([^:]+):generateContent/)?.[1], ...body.generationConfig.imageConfig };
+};
+assert.deepEqual(await nanoRequest(), { model: "gemini-3-pro-image", aspectRatio: "1:1" });
+assert.deepEqual(await nanoRequest("--nano-model", "flash", "--size", "1024x1792"), { model: "gemini-3.1-flash-image", aspectRatio: "9:16" });
+assert.deepEqual(await nanoRequest("--model", "gemini-3.1-flash-lite-image", "--size", "1536x1024", "--image-size", "1K"), {
+  model: "gemini-3.1-flash-lite-image",
+  aspectRatio: "3:2",
+  imageSize: "1K"
+});
+assert.deepEqual(await nanoRequest("--model", "nano-banana-pro-preview", "--aspect", "21:9"), { model: "gemini-3-pro-image", aspectRatio: "21:9" });
 nanoServer.close();
 assert.equal(nanoGenerate.code, 0, nanoGenerate.stderr);
-assert.match(nanoCalls[0].url, /^\/v1beta\/models\/nano-banana-pro-preview:generateContent\?key=flatkey-test$/);
+assert.match(nanoCalls[0].url, /^\/v1beta\/models\/gemini-3-pro-image:generateContent\?key=flatkey-test$/);
 assert.equal(nanoCalls[0].method, "POST");
 assert.match(nanoCalls[0].body.contents[0].parts[0].text, /地雷妹/);
 assert.doesNotMatch(nanoCalls[0].body.contents[0].parts[0].text, /\{\{/);
-assert.equal(nanoCalls[0].body.generationConfig.imageGenerationConfig.aspectRatio, "1:1");
+assert.equal(nanoCalls[0].body.generationConfig.imageConfig.aspectRatio, "1:1");
 const nanoPayload = JSON.parse(nanoGenerate.stdout);
 assert.equal(await readFile(nanoPayload.artifacts[0].path, "utf8"), "nano-image");
 await rm(nanoOutDir, { recursive: true, force: true });

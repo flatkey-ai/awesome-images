@@ -2,13 +2,13 @@
 
 [English](README.md) | [中文](README_zh.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Tiếng Việt](README_vi.md)
 
-Image Buddy 是一个商业化生图提示词库 + CLI，用 [Flatkey.ai](https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.zh.intro) 生成可直接使用的营销图片。Flatkey.ai 通常比常见直连生图 API 路线便宜约 40%，这个库负责把低成本生图变成更容易落地的产品图、广告图、头像、App 图、电商图和素材图。
+Image Buddy 是一个商业化生图提示词库 + CLI，用 [Flatkey.ai](https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.zh.intro) 生成可直接使用的营销图片。一个 API key 就能使用 Gemini、GPT Image、Seedream 和 Grok 的生图模型，这个库负责把它们变成更容易落地的产品图、广告图、头像、App 图、电商图和素材图。
 
 获取 API key：<https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.zh.get-key>
 
 ## 你会得到什么
 
-- **更低生成成本**：用 Flatkey.ai 生图，通常比常见直连 API 路线便宜约 40%。
+- **价格公开可查**：Flatkey 上大多数模型的标价比官方价格低至少 20%。每个生图模型的当前价格见 [flatkey.ai/models](https://flatkey.ai/models?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.zh.prices)。
 - **可商业化使用的提示词库**：覆盖产品营销、电商、社媒广告、UI 截图、头像、海报、游戏素材和图像编辑。
 - **Flatkey 生图 demo**：运行 `image-buddy web` 打开本地 demo gallery，填 Flatkey key 后直接生成图片。
 - **CLI 优先工作流**：一次 onboard 保存 key，之后用一句话或模板 hint 直接生成。

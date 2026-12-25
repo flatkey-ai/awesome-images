@@ -6,6 +6,8 @@ Biblioteca de prompts de geração de imagem pronta para marketing, feita para r
 
 Obter API key: <https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.pt.get-key>
 
+Contas novas: no primeiro pagamento, R$25 viram R$50 em créditos (US$10), até 31/12/2026. Pix ou cartão.
+
 ## Por Que Existe
 
 - **Reduz atrito de ativação**: usuários começam com modelos testados, não com uma caixa de prompt vazia.
