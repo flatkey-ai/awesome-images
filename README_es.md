@@ -2,11 +2,11 @@
 
 [English](README.md) | [中文](README_zh.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Tiếng Việt](README_vi.md)
 
-Biblioteca de prompts de generación de imágenes lista para marketing, pensada para revendedores de API de IA, páginas de crecimiento y onboarding de usuarios. Los usuarios pueden explorar plantillas, copiar prompts, reemplazar variables, registrar una API key de Flatkey y generar imágenes mediante una API compatible con OpenAI.
+Image Buddy es una biblioteca de prompts y una CLI para crear imágenes de marketing listas para usar con [Flatkey.ai](https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.es.intro), una plataforma de infraestructura de IA. Con una sola API key usas los modelos de imagen Nano Banana 3, GPT Image, Seedream y Grok. Hay plantillas para fotos de producto, anuncios, avatares, apps y ecommerce: copia el prompt, cambia las variables y genera la imagen.
 
 Obtener API key: <https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.es.get-key>
 
-Cuentas nuevas: en el primer pago, US$5 se convierten en US$10 de crédito, hasta el 31 de diciembre de 2026.
+Cuentas nuevas: en el primer pago, US$5 se convierten en US$10 de crédito, hasta el 31 de enero de 2027.
 
 ## Por Qué Existe
 
@@ -58,7 +58,7 @@ npx @flatkey-ai/image-buddy generate premium-product-hero \
 
 `onboard` pide una API key de Flatkey y la guarda localmente. Si no tienes key, consíguela en <https://console.flatkey.ai/keys?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.es.onboard>. La CLI también lee `FLATKEY_IMAGE_API_KEY` o `FLATKEY_API_KEY`, llama a la API de imágenes de Flatkey y guarda las imágenes localmente. No inicia una web por defecto.
 
-`generate` usa Nano Banana por defecto a través de `router.flatkey.ai`. Usa `--model gpt` solo si necesitas el endpoint GPT Image 2 compatible con OpenAI.
+`generate` usa Nano Banana por defecto a través de `router.flatkey.ai`. Con `--model gemini-nano-banana-3` usa Nano Banana 3. Usa `--model gpt` solo si necesitas el endpoint GPT Image 2 compatible con OpenAI.
 
 Instalación desde el código antes del release en npm:
 

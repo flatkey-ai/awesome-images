@@ -2,11 +2,11 @@
 
 [English](README.md) | [中文](README_zh.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Tiếng Việt](README_vi.md)
 
-Image Buddy is a commercial prompt library and CLI for generating useful marketing images with [Flatkey.ai](https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.en.intro). One API key runs Gemini, GPT Image, Seedream and Grok image models, and this repo makes it easier to turn them into usable product images, ads, avatars, app visuals, and ecommerce creatives.
+Image Buddy is a commercial prompt library and CLI for generating useful marketing images with [Flatkey.ai](https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.en.intro), an AI infrastructure platform. One API key runs Nano Banana 3, GPT Image, Seedream and Grok image models, and this repo makes it easier to turn them into usable product images, ads, avatars, app visuals, and ecommerce creatives.
 
 Get API key: <https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.en.get-key>
 
-New accounts: a first payment of $5 gives you $10 in credit, until December 31, 2026.
+New accounts: a first payment of $5 gives you $10 in credit, until January 31, 2027.
 
 ## What You Get
 
@@ -148,7 +148,7 @@ Template text after the id is used as a hint. Missing variables are filled from 
 
 `onboard` prompts for a Flatkey API key and saves it locally. If you do not have a key, get one at <https://console.flatkey.ai/keys?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.en.onboard>. The CLI also accepts `FLATKEY_IMAGE_API_KEY` or `FLATKEY_API_KEY`, calls Flatkey image generation, and saves images locally. No web server required.
 
-`generate` defaults to Nano Banana Pro (`gemini-3-pro-image`) through `router.flatkey.ai` because it works well for direct CLI generation. `--nano-model flash` uses the faster `gemini-3.1-flash-image`. Use `--model gpt` when you explicitly want the OpenAI-compatible GPT Image 2 endpoint.
+`generate` defaults to Nano Banana Pro (`gemini-3-pro-image`) through `router.flatkey.ai` because it works well for direct CLI generation. `--nano-model flash` uses the faster `gemini-3.1-flash-image`, and `--model gemini-nano-banana-3` uses Nano Banana 3. Use `--model gpt` when you explicitly want the OpenAI-compatible GPT Image 2 endpoint.
 
 Browse templates from terminal:
 

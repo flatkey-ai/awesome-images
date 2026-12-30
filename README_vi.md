@@ -2,11 +2,11 @@
 
 [English](README.md) | [中文](README_zh.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Tiếng Việt](README_vi.md)
 
-Thư viện prompt tạo ảnh sẵn dùng cho marketing, phù hợp với đơn vị bán lại API AI, trang tăng trưởng và onboarding người dùng. Người dùng có thể xem mẫu, sao chép prompt, thay biến, đăng ký Flatkey API key và tạo ảnh qua API tương thích OpenAI.
+Image Buddy là thư viện prompt và CLI để tạo ảnh marketing dùng được ngay với [Flatkey.ai](https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.vi.intro), một nền tảng hạ tầng AI. Chỉ cần một API key là dùng được các model ảnh Nano Banana 3, GPT Image, Seedream và Grok. Có sẵn mẫu cho ảnh sản phẩm, quảng cáo, avatar, ứng dụng và thương mại điện tử: sao chép prompt, thay biến rồi tạo ảnh.
 
 Lấy API key: <https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.vi.get-key>
 
-Tài khoản mới: lần nạp đầu tiên 5 USD thành 10 USD credit, đến hết ngày 31/12/2026.
+Tài khoản mới: lần nạp đầu tiên 5 USD thành 10 USD credit, đến hết ngày 31/01/2027.
 
 ## Giá Trị
 
@@ -58,7 +58,7 @@ npx @flatkey-ai/image-buddy generate premium-product-hero \
 
 `onboard` yêu cầu nhập Flatkey API key và lưu cục bộ. Nếu chưa có key, lấy tại <https://console.flatkey.ai/keys?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.vi.onboard>. CLI cũng đọc `FLATKEY_IMAGE_API_KEY` hoặc `FLATKEY_API_KEY`, gọi Flatkey image API và lưu ảnh vào máy. Mặc định không khởi động web.
 
-`generate` mặc định dùng Nano Banana qua `router.flatkey.ai`. Chỉ dùng `--model gpt` khi cần endpoint GPT Image 2 tương thích OpenAI.
+`generate` mặc định dùng Nano Banana qua `router.flatkey.ai`. Muốn dùng Nano Banana 3, thêm `--model gemini-nano-banana-3`. Chỉ dùng `--model gpt` khi cần endpoint GPT Image 2 tương thích OpenAI.
 
 Cài từ source trước khi có npm release:
 
