@@ -176,6 +176,7 @@ assert.deepEqual(await nanoRequest("--model", "gemini-3.1-flash-lite-image", "--
   imageSize: "1K"
 });
 assert.deepEqual(await nanoRequest("--model", "nano-banana-pro-preview", "--aspect", "21:9"), { model: "gemini-3-pro-image", aspectRatio: "21:9" });
+assert.deepEqual(await nanoRequest("--model", "gemini-nano-banana-3"), { model: "gemini-nano-banana-3", aspectRatio: "1:1" });
 nanoServer.close();
 assert.equal(nanoGenerate.code, 0, nanoGenerate.stderr);
 assert.match(nanoCalls[0].url, /^\/v1beta\/models\/gemini-3-pro-image:generateContent\?key=flatkey-test$/);

@@ -2,7 +2,7 @@
 
 [English](README.md) | [中文](README_zh.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Tiếng Việt](README_vi.md)
 
-Image Buddy 是一个商业化生图提示词库 + CLI，用 [Flatkey.ai](https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.zh.intro) 生成可直接使用的营销图片。一个 API key 就能使用 Gemini、GPT Image、Seedream 和 Grok 的生图模型，这个库负责把它们变成更容易落地的产品图、广告图、头像、App 图、电商图和素材图。
+Image Buddy 是一个商业化生图提示词库 + CLI，用 AI 基础设施平台 [Flatkey.ai](https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.zh.intro) 生成可直接使用的营销图片。一个 API key 就能使用 Nano Banana 3、GPT Image、Seedream 和 Grok 的生图模型，这个库负责把它们变成更容易落地的产品图、广告图、头像、App 图、电商图和素材图。
 
 获取 API key：<https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.zh.get-key>
 
@@ -98,7 +98,7 @@ npx @flatkey-ai/image-buddy generate premium-product-hero \
 
 `onboard` 会提示输入 Flatkey API key 并保存到本地。没有 key 可去 <https://console.flatkey.ai/keys?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.zh.onboard> 获取。CLI 也会读取 `FLATKEY_IMAGE_API_KEY` 或 `FLATKEY_API_KEY`，调用 Flatkey 生图 API，并把图片保存到本地。默认不启动网页。
 
-`generate` 默认通过 `router.flatkey.ai` 调用 Nano Banana，更适合直接 CLI 生成。需要 OpenAI 兼容的 GPT Image 2 endpoint 时再传 `--model gpt`。
+`generate` 默认通过 `router.flatkey.ai` 调用 Nano Banana，更适合直接 CLI 生成。想用 Nano Banana 3 时传 `--model gemini-nano-banana-3`，需要 OpenAI 兼容的 GPT Image 2 endpoint 时再传 `--model gpt`。
 
 如果 npm release 还没发布，可从源码运行：
 

@@ -2,11 +2,11 @@
 
 [English](README.md) | [中文](README_zh.md) | [日本語](README_ja.md) | [Español](README_es.md) | [Português](README_pt.md) | [Tiếng Việt](README_vi.md)
 
-AI API リセラー、成長施策ページ、ユーザーオンボーディング向けの画像生成プロンプトライブラリです。ユーザーはテンプレートを閲覧し、プロンプトをコピーし、変数を置き換え、Flatkey API key を登録して、OpenAI 互換の画像 API で画像を生成できます。
+Image Buddy は、マーケティングにそのまま使える画像を作るためのプロンプト集と CLI です。画像の生成には AI インフラプラットフォームの [Flatkey.ai](https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.ja.intro) を使います。1 つの API key で Nano Banana 3、GPT Image、Seedream、Grok の画像モデルを利用できます。商品画像、広告、アバター、アプリ、EC 向けのテンプレートがあり、プロンプトをコピーして変数を置き換えれば画像を生成できます。
 
 API key を取得：<https://flatkey.ai?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.ja.get-key>
 
-新規アカウント：初回のお支払い 5 ドルで 10 ドル分のクレジットが付きます（2026 年 12 月 31 日まで）。
+新規アカウント：初回のお支払い 5 ドルで 10 ドル分のクレジットが付きます（2027 年 1 月 31 日まで）。
 
 ## 価値
 
@@ -58,7 +58,7 @@ npx @flatkey-ai/image-buddy generate premium-product-hero \
 
 `onboard` は Flatkey API key の入力を促し、ローカルに保存します。key がない場合は <https://console.flatkey.ai/keys?utm_source=github&utm_medium=referral&utm_campaign=awesome-images&utm_content=awesome-images.readme.ja.onboard> で取得できます。CLI は保存済み key、`FLATKEY_IMAGE_API_KEY`、または `FLATKEY_API_KEY` を読み取り、Flatkey 画像 API を呼び出し、画像をローカルに保存します。デフォルトでは Web UI を起動しません。
 
-`generate` はデフォルトで `router.flatkey.ai` 経由の Nano Banana を使います。OpenAI 互換の GPT Image 2 endpoint が必要な場合だけ `--model gpt` を指定してください。
+`generate` はデフォルトで `router.flatkey.ai` 経由の Nano Banana を使います。Nano Banana 3 を使うには `--model gemini-nano-banana-3` を指定します。OpenAI 互換の GPT Image 2 endpoint が必要な場合だけ `--model gpt` を指定してください。
 
 npm release 前にソースから実行する場合：
 
